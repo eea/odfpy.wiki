@@ -2,23 +2,22 @@
 
 The OpenDocumentChart, OpenDocumentDrawing, OpenDocumentImage, OpenDocumentPresentation, OpenDocumentSpreadsheet and OpenDocumentText classes derive from the OpenDocument class. These methods are available:
 
-* save(filename, addsuffix=False)
-
+* `save(filename, addsuffix=False)`
         This method will write to a file what you have constructed. If you provide the argument addsuffix=True, it will add the “.od?” suffix to the filename automatically based on the class name.
 
-* write(fileobject)
+* `write(fileobject)`
         Writes the document to a file-like object of the type available from StringIO.
 
-* addPicture(filename, mediatype=None, content=None)
+* `addPicture(filename, mediatype=None, content=None)`
         Adds a file to the Pictures directory in the zip archive and adds the new filename to the manifest.  If content is not None, then use this as the image rather than open the filename. The return value is the new file name, which you can use for the href attribute in the draw.Image class. If mediatype is None, then guess the mediatype from the file name.
 
-* addThumbnail(content=None)
+* `addThumbnail(content=None)`
         If content is None, adds a nice 128x128 pixel, but rather bulky thumbnail to the document. Otherwise the content must be a png image in memory that will then be added to the document.
 
-* addObject(object)
+* `addObject(object)`
         Adds a subobject to the document. The return value is the folder name of the object in the document container, which you use for the href attribute in the draw.Object class.
 
-* xml()
+* `xml()`
         Generates the full document as an XML file and returns it as a string in UTF-8 encoding.
 
 - OpenDocumentChart is used for pie charts etc. It provides the chart property, which is where you add your elements.
