@@ -1,7 +1,7 @@
 # API documentation for ODFPY
 
-* [Introduction](Introduction.md)
+* [Introduction](Introduction)
 
 ## Examples
 
-* [Load and save](LoadSave.md)
+* [Load and save](LoadSave)
