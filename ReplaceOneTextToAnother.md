@@ -1,5 +1,7 @@
 # Replace one text to another
 
+!!! This example not work properly in some cases. Please give correct way for this task.
+
 ```python
 from odf import opendocument, text, teletype
 
