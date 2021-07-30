@@ -9,4 +9,4 @@ For full documentation see api-for-odfpy.odt in the ODFPY repository.
 
 * [Load and save](LoadSave)
 * [Replace one text to another](ReplaceOneTextToAnother)
-* [Landscape layout](LandscapeLayout]
+* [Landscape layout](LandscapeLayout)
