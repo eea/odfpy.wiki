@@ -9,7 +9,7 @@ textdoc = OpenDocumentText()
 pl = PageLayout(name="pagelayout")
 pl.addElement(PageLayoutProperties(pagewidth='11in', pageheight='8.5in', printorientation="landscape",
                                    margintop='1in', marginleft='1in', marginbottom='0.5in',
-                                   marginright='1in', numformat='1', writingmode='lr-tb'))
+                                   marginright='1in', numformat='1', writingmode='lr-tb'))  # Dimensions are needed or it will not work in Word
 textdoc.automaticstyles.addElement(pl)
 mp = MasterPage(name="Standard", pagelayoutname=pl)
 textdoc.masterstyles.addElement(mp)
