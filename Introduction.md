@@ -61,7 +61,7 @@ textdoc.save("myfirstdocument.odt")
 
 You now have your first script-produced document called “myfirstdocument.odt”.
 
-# Manipulating documents through annotation
+# Manipulating documents
 
 When manipulating ODF files programmatically, it is of course important to figure out which element you want to change. For styles, the stylenames can be used. But for manipulating other types of elements in the ODF file, other attributes are needed. For instance, the 'id' attribute that can be set on most draw elements, most form elements, text.H and text.P. However, as opposed to stylenames, typical ODF files created in an office suite don't have id's set on the elements.
 
