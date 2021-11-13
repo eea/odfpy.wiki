@@ -60,3 +60,24 @@ textdoc.save("myfirstdocument.odt")
 ```
 
 You now have your first script-produced document called “myfirstdocument.odt”.
+
+# Annotate your document to ease manipulating it programmatically
+
+When manipulating ODF files programmatically, it is of course important to figure out which element you want to change. For styles, the stylenames can be used. But for manipulating other types of elements in the ODF file, other attributes are needed. For instance, the 'id' attribute that can be set on most draw elements, most form elements, text.H and text.P. However, as opposed to stylenames, typical ODF files created in an office suite don't have id's set on the elements.
+
+In order to set id's, use 'print(doc.xml())' and loops such as the below:
+
+```
+for item in doc.getElementsByType(draw.TextBox):
+       print(item.getAttribute('id'))
+       for child in item.childNodes:
+               print("\tchild:\t{}".format(child))
+
+       for child in item.getElementsByType(text.Span):
+               print("\ttext-span:\t{}".format(child))
+               if str(child) == "magic string":
+                       child.setAttribute('id','some-id')
+
+doc.save(outfile)
+```
+
