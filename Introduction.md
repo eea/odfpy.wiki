@@ -1,6 +1,6 @@
 # Introduction
 
-Unlike specific APIs, OdfPy is essentially an abstraction layer just above the XML format. It provides a way to programmatically interact with the XML elements in OpenDocument files (ODF file). This means that creating or editing ODF files using OdfPy is an exercise in:
+Unlike specific APIs, OdfPy is essentially an abstraction layer just above the XML format. It provides a way to programmatically interact with the XML elements in an OpenDocument file (ODF file). This means that creating or editing ODF files using OdfPy is an exercise in:
 - Creating elements of the appropriate type, attributes and content.
 - Finding elements of a certain type and changing their attributes and/or content.
 
