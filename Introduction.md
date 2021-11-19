@@ -70,7 +70,6 @@ When manipulating ODF files programmatically, it is of course important to figur
 In order to annotate the elements in your ODF file, use 'print(doc.xml())' and loops such as the below:
 
 ```
-import sys
 from odf.opendocument import load
 from odf import text, draw
 
