@@ -35,10 +35,8 @@ def saxiter(node : Element) -> Iterator[Element]:
             yield from saxiter(node.firstChild)
         node = node.nextSibling
 
-def edittextElements(filename : str, pattern : list[str]) -> Generator[tuple[str, str], str, None]:
-    """load an ODF Document, and go over all elements, and look for the text that contains the given."""
-    doc = load(filename)
-
+def edittextElements(doc : OpenDocument, pattern : list[str]) -> Generator[tuple[str, str], str, None]:
+    """go over all elements, and look for the text that contains the given."""
     for elem in saxiter(doc.topnode):
         if elem.__class__ is Text:
             for pat in pattern:
