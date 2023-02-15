@@ -1,55 +1,83 @@
 Landscape layout with headers and footers:
 
-```
+```python
 from odf.opendocument import OpenDocumentText
-from odf.style import PageLayout, MasterPage, Header, Footer, PageLayoutProperties, Style, TextProperties, ParagraphProperties
-from odf.text import P, PageNumber, A, Span
+from odf.style import PageLayout
+from odf.style import MasterPage 
+from odf.style import Header
+from odf.style import Footer
+from odf.style import PageLayoutProperties
+from odf.style import Style
+from odf.style import TextProperties
+from odf.style import ParagraphProperties
+from odf.text import P
+from odf.text import PageNumber
+from odf.text import A
+from odf.text import Span
 
-textdoc = OpenDocumentText()
-pl = PageLayout(name="pagelayout")
-pl.addElement(PageLayoutProperties(pagewidth='11in', pageheight='8.5in', printorientation="landscape",
-                                   margintop='1in', marginleft='1in', marginbottom='0.5in',
-                                   marginright='1in', numformat='1', writingmode='lr-tb'))  # Dimensions are needed or it will not work in Word
-textdoc.automaticstyles.addElement(pl)
-mp = MasterPage(name="Standard", pagelayoutname=pl)
-textdoc.masterstyles.addElement(mp)
+document = OpenDocumentText()
 
-hyperlinkStyle = Style(name="Hyperlink", parentstylename="Standard", family="text")
-hyperlinkStyle.addElement(TextProperties(
-    attributes={"color": "#0000FF", "textunderlinetype": "single", "textunderlinestyle": "solid",
-                "textunderlinewidth": "auto"}))
+ # Dimensions are needed or it will not work in Word
+page_layout_properties = PageLayoutProperties(
+    pagewidth='11in', 
+    pageheight='8.5in', 
+    printorientation="landscape",
+    margintop='1in', 
+    marginleft='1in', 
+    marginbottom='0.5in',
+    marginright='1in', 
+    numformat='1', 
+    writingmode='lr-tb'
+)
 
-textdoc.styles.addElement(hyperlinkStyle)
+page_layout = PageLayout(name="pagelayout")
+page_layout.addElement(page_layout_properties)
+document.automaticstyles.addElement(page_layout)
 
-plainStyle = Style(name="plainStyle", parentstylename="Standard", family="paragraph")
-plainStyle.addElement(ParagraphProperties(lineheight="130%"))
-textdoc.styles.addElement(plainStyle)
+master_page = MasterPage(name="Standard", pagelayoutname=page_layout)
+document.masterstyles.addElement(master_page)
 
-centerStyle = Style(name="centerStyle", parentstylename="Standard", family="paragraph")
-centerStyle.addElement(ParagraphProperties(textalign="center"))
-textdoc.styles.addElement(centerStyle)
+text_properties_attributes = {
+    "color": "#0000FF", 
+    "textunderlinetype": "single", 
+    "textunderlinestyle": "solid",
+    "textunderlinewidth": "auto"
+}
 
-f = Footer()
-fp = P()
-fp.addElement(PageNumber(text="1"))
-f.addElement(fp)
-mp.addElement(f)
+text_properties = TextProperties(attributes=text_properties_attributes)
+hyperlink_style = Style(name="Hyperlink", parentstylename="Standard", family="text")
+hyperlink_style.addElement(text_properties)
 
-h = Header()
-hp = P(text="Training name", stylename=centerStyle)
-h.addElement(hp)
-mp.addElement(h)
+document.styles.addElement(hyperlink_style)
+
+plain_style = Style(name="plainStyle", parentstylename="Standard", family="paragraph")
+plain_style.addElement(ParagraphProperties(lineheight="130%"))
+document.styles.addElement(plain_style)
+
+center_style = Style(name="centerStyle", parentstylename="Standard", family="paragraph")
+center_style.addElement(ParagraphProperties(textalign="center"))
+document.styles.addElement(center_style)
+
+footer = Footer()
+footer_paragraph = P()
+footer_paragraph.addElement(PageNumber(text="1"))
+footer.addElement(footer_paragraph)
+master_page.addElement(footer)
+
+header = Header()
+header_paragraph = P(text="Training name", stylename=center_style)
+header.addElement(header_paragraph)
+master_page.addElement(header)
 
 
-textdoc.text.addElement(P(text="Test text goes here", stylename=plainStyle))
+document.text.addElement(P(text="Test text goes here", stylename=plain_style))
 
-sp = Span(text="hyperlink", stylename=hyperlinkStyle)
-a = A(href="https://www.cnn.com")
-a.addElement(sp)
-newP = P()
-newP.addElement(a)
-textdoc.text.addElement(newP)
+span = Span(text="hyperlink", stylename=hyperlink_style)
+hyperlink = A(href="https://www.cnn.com")
+hyperlink.addElement(span)
+paragraph = P()
+paragraph.addElement(hyperlink)
+document.text.addElement(paragraph)
 
-textdoc.save("headers.odt")
-
+document.save("headers.odt")
 ```
