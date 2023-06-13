@@ -1,5 +1,4 @@
 # The OpenDocument classes
-
 The OpenDocumentChart, OpenDocumentDrawing, OpenDocumentImage, OpenDocumentPresentation, OpenDocumentSpreadsheet and OpenDocumentText classes derive from the OpenDocument class. These methods are available:
 
 * `save(filename, addsuffix=False)`
