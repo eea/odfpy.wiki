@@ -89,4 +89,4 @@ main_document.save("mydocument.odt")
 
 You can add pictures to both documents. You can even have several levels of subobjects, but OOo makes it impossible to add an object when you edit an embedded subobject, so it is probably not a good idea.
 
-See the [subobject.py](https://github.com/eea/odfpy/blob/master/examples/subobject.py``) file in the examples folder for a real example.
+See the [subobject.py](https://github.com/eea/odfpy/blob/master/examples/subobject.py) file in the examples folder for a real example.
